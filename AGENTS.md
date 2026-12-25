@@ -19,8 +19,23 @@ skill belongs here at all. Run that test before adding one.
 
 ## Skill folders
 
-- A skill folder holds its `SKILL.md` and the files it links to. Provenance and licenses live at
-  the repo root, so an agent running the skill reads only its instructions.
+- A skill folder follows the [Agent Skills specification](https://agentskills.io/specification):
+  its `SKILL.md`, the files it links to, and host metadata such as `agents/openai.yaml`.
+  Provenance and licenses live at the repo root, so an agent running the skill reads only its
+  instructions.
+- Frontmatter uses only the fields the specification defines, which `node --test` enforces. Mark a
+  skill explicit-only in its description, such as "Load only when the user asks for it by name.",
+  and with `allow_implicit_invocation: false` in `agents/openai.yaml`, never with
+  `disable-model-invocation`.
+- Set `license` on every skill: MIT, unless a source's license says otherwise. Add `compatibility`
+  only when the skill needs something from its host or environment. Leave out `allowed-tools`: the
+  specification marks it experimental, tool names differ by host, and it would pre-approve tools
+  for everyone who installs the repo. Provenance stays in SOURCES.md, never in `metadata`.
+- A skill that reads or writes files in the project it runs in lists them in
+  `metadata.project-files`, separated by spaces, such as `"GLOSSARY.md GLOSSARY-MAP.md docs/adr/"`.
+  A setup skill collects these lists to create the files when a project starts, so list every file
+  the skill relies on. A skill whose files depend on the place it runs in, or that reaches them
+  only through another skill, as `grilling` does through `domain-modeling`, lists none.
 - No file named `metadata.json`. `npx skills` drops it on install.
 - A skill links only to skills in this repo, by name. By default it ends by naming the next skill
   to run. It loads another skill inside its own run only when that skill is small and stable.

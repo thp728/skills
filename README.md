@@ -5,8 +5,6 @@ or one I wrote because nothing existing fit. The workflows in
 [looped-in](https://github.com/thp728/looped-in) run these skills one at a time, and each skill
 also works on its own.
 
-There are no skills here yet. They arrive with looped-in v0.2.
-
 ## Install
 
 ```sh
@@ -31,7 +29,9 @@ dotfiles or machine settings.
 
 ## Layout
 
-- `skills/<name>/` holds one skill: its `SKILL.md` and the files it links to, nothing else.
+- `skills/<name>/` holds one skill, laid out as the
+  [Agent Skills specification](https://agentskills.io/specification) describes: its `SKILL.md`,
+  the files it links to, and host metadata such as `agents/openai.yaml`.
 - [SOURCES.md](SOURCES.md) records where each skill came from: repo, path, commit, what it took and
   the author's copyright line.
 - [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) holds each source repo's license once.
